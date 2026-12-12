@@ -1,0 +1,11 @@
+# ModelSim generated files
+work/
+*.wlf
+transcript
+vsim.wlf
+*.vcd
+
+# Temporary and backup files
+*.log
+*.tmp
+*.bak

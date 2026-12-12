@@ -1,0 +1,37 @@
+16-bit custom RISC-V-inspired single-cycle processor
+
+Architecture
+- 16-bit instruction and data words
+- 8 registers R0-R7; R0 reads as zero and ignores writes
+- 16-bit PC; word-addressed memories; PC+1 for sequential execution
+- Harvard architecture: separate 512 x 16 instruction and data memories
+- Data memory uses low 9 address bits (word addressing)
+- Branch/jump target = PC + 1 + sign-extended offset
+- LW/SW effective address = base + sign-extended 6-bit offset
+
+Opcode map
+0000 R-type
+0001 ADDI
+0010 LW
+0011 SW
+0100 BEQ
+0101 BNE
+0110 JUMP
+
+R-type format: [15:12] opcode, [11:9] rd, [8:6] rs1, [5:3] rs2, [2:0] funct3
+I-type ADDI/LW: [15:12] opcode, [11:9] rd, [8:6] rs1, [5:0] imm6
+SW: [15:12] opcode, [11:9] base, [8:6] source, [5:0] offset6
+BEQ/BNE: [15:12] opcode, [11:9] rs1, [8:6] rs2, [5:0] offset6
+JUMP: [15:12] opcode, [11:0] offset12
+
+funct3 map
+000 ADD; 001 SUB; 010 AND; 011 OR; 100 XOR; 101 SLL; 110 SRL; 111 SLT (signed)
+
+ModelSim workflow
+1. Add all RTL files to the project and compile them.
+2. For a unit test, select the corresponding *_tb module as the simulation top.
+3. For integration, select processor_top_tb as the simulation top.
+4. Add signals to Wave and run the simulation. Testbenches use $display PASS/FAIL messages.
+5. For processor_top_tb, instruction memory is initialized hierarchically in the testbench.
+
+Important: this is a learning baseline. Verify each module and the top-level program in ModelSim before treating the processor as complete. The instruction/data memories are word-addressed. There is no byte addressing, pipeline, interrupts, or official RV32I compatibility.

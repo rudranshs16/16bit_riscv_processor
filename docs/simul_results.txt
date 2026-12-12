@@ -1,0 +1,47 @@
+:::writing{variant="document" id="63821"}
+16-BIT RISC-V-INSPIRED PROCESSOR
+SIMULATION RESULTS
+
+Tool: ModelSim Altera Starter Edition 10.1d
+HDL: Verilog
+
+ARCHITECTURE
+- 16-bit processor
+- 8 general-purpose registers (R0–R7)
+- Separate instruction and data memories
+- Harvard architecture
+- Single-cycle datapath
+
+INDIVIDUAL MODULE VERIFICATION
+
+1. Program Counter — PASS
+2. Instruction Memory — PASS
+3. Data Memory — PASS
+4. Control Unit — PASS
+5. Immediate Generator — PASS
+6. Register File — PASS
+7. ALU — PASS
+8. Branch Decision — PASS
+9. Next PC Logic — PASS
+
+PROCESSOR INTEGRATION TEST
+
+Testbench: processor_top_tb
+Result: PASS
+Simulation completion: 56 ns
+
+Observed final values:
+- R1 = 5
+- R2 = 3
+- R3 = 8
+- MEM[0] = 8
+- R4 = 8
+
+WAVEFORM
+Configuration file: simul/processor_wave.do
+
+STATUS
+All individual module testbenches and the basic integrated processor testbench passed.
+
+Note: Further instruction-level and edge-case verification is pending.
+:::
